@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up – DCART</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .auth-side {
+      background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; padding: 2rem;
+    }
+    .auth-side-content { color: white; max-width: 380px; }
+    .input-icon { position: relative; }
+    .input-icon i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #9ca3af; }
+    .input-icon input { padding-left: 2.5rem; }
+    .note-box { background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.2); border-radius: 10px; padding: 0.75rem 1rem; font-size: 0.82rem; color: #92400e; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body style="margin:0;">
+<div style="display:flex;min-height:100vh;">
+  <div class="auth-side d-none d-lg-flex col-lg-5">
+    <div class="auth-side-content">
+      <a href="../index.html" class="brand-name text-decoration-none mb-4 d-block" style="color:white;"><span style="color:#e94560;">D</span>CART</a>
+      <h2 style="font-size:2.4rem;margin-bottom:1rem;">Join DCART Today</h2>
+      <p style="color:rgba(255,255,255,0.65);">Create your free account and start shopping from thousands of premium products.</p>
+      <div style="margin-top:2rem;">
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+          <div style="width:32px;height:32px;background:rgba(34,197,94,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#22c55e;"><i class="fas fa-check"></i></div>
+          <span style="color:rgba(255,255,255,0.8);font-size:0.9rem;">Free account creation</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+          <div style="width:32px;height:32px;background:rgba(34,197,94,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#22c55e;"><i class="fas fa-check"></i></div>
+          <span style="color:rgba(255,255,255,0.8);font-size:0.9rem;">Track all your orders</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <div style="width:32px;height:32px;background:rgba(34,197,94,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#22c55e;"><i class="fas fa-check"></i></div>
+          <span style="color:rgba(255,255,255,0.8);font-size:0.9rem;">Manage cart & wishlist</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-7 col-12 d-flex align-items-center justify-content-center" style="background:#f8f9fc;padding:2rem;">
+    <div style="width:100%;max-width:440px;">
+      <div class="d-lg-none mb-4">
+        <a href="../index.html" class="brand-name text-decoration-none"><span>D</span>CART</a>
+      </div>
+      <h2 class="auth-title" style="text-align:left;margin-bottom:0.25rem;">Create Account</h2>
+      <p class="text-muted mb-3" style="font-size:0.9rem;">Fill in the details below to get started</p>
+
+      <div class="note-box">
+        <i class="fas fa-info-circle me-2"></i>
+        <strong>First signup</strong> gets Admin access. All others get User access.
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <div class="input-icon">
+          <i class="fas fa-envelope"></i>
+          <input type="email" class="form-control" id="signinput" placeholder="you@example.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <div class="input-icon">
+          <i class="fas fa-user"></i>
+          <input type="text" class="form-control" id="signUPname" placeholder="Your full name">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number</label>
+        <div class="input-icon">
+          <i class="fas fa-phone"></i>
+          <input type="tel" class="form-control" id="signUpPhone" placeholder="+91 98765 43210">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="input-icon">
+          <i class="fas fa-lock"></i>
+          <input type="password" class="form-control" id="signPassword" placeholder="Min. 4 characters">
+        </div>
+      </div>
+
+      <button class="btn-auth" onclick="signup()"><i class="fas fa-user-plus me-2"></i>Create Account</button>
+      <div id="signResult" class="feedback"></div>
+
+      <div class="auth-link">Already have an account? <a href="login.html">Sign in</a></div>
+      <div class="auth-link" style="margin-top:0.5rem;">
+        <a href="../index.html" style="color:#6b7280;font-size:0.85rem;"><i class="fas fa-arrow-left me-1"></i>Back to home</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="../js/app.js"></script>
+<script>
+  const u = getCurrentUser();
+  if (u) window.location.href = u.role === 1 ? 'admin/admin.html' : 'user/userhome.html';
+</script>
+</body>
+</html>

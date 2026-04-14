@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders – DCART</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="user-nav">
+  <a href="userhome.html" class="brand-name text-decoration-none"><span>D</span>CART</a>
+  <div class="nav-links">
+    <a href="userhome.html">Home</a>
+    <a href="userproduct.html">Shop</a>
+    <a href="cart.html" class="cart-icon" style="position:relative;">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-count" style="display:none;">0</span>
+    </a>
+    <a href="myorders.html" class="active"><i class="fas fa-box me-1"></i>Orders</a>
+    <a href="#" onclick="logoutFromView()" class="btn-nav-primary" style="margin-left:0.5rem;">Logout</a>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div style="background:linear-gradient(135deg,#1a1a2e,#0f3460);padding:2.5rem 0;">
+  <div class="container">
+    <h1 style="color:white;font-family:'Playfair Display',serif;font-size:2.2rem;margin-bottom:0.25rem;">My Orders</h1>
+    <p style="color:rgba(255,255,255,0.6);font-size:0.95rem;">Track and manage your order history</p>
+  </div>
+</div>
+
+<div style="padding:2.5rem 0;min-height:70vh;">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+
+        <!-- FILTER TABS -->
+        <div style="display:flex;gap:0.5rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+          <button class="filter-btn active" onclick="filterMyOrders('')">All Orders</button>
+          <button class="filter-btn" onclick="filterMyOrders('pending')">Pending</button>
+          <button class="filter-btn" onclick="filterMyOrders('processing')">Processing</button>
+          <button class="filter-btn" onclick="filterMyOrders('shipped')">Shipped</button>
+          <button class="filter-btn" onclick="filterMyOrders('delivered')">Delivered</button>
+        </div>
+
+        <div id="ordersBox">
+          <!-- Loaded by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="dcart-footer">
+  <div class="container">
+    <div class="footer-bottom"><p>© 2025 DCART. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="../../js/app.js"></script>
+<script>
+  requireUser();
+  loadUserOrders();
+  updateCartCount();
+
+  function filterMyOrders(status) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+
+    const userEmail = getLoggedIn();
+    let orders = getOrders().filter(o => o.userEmail === userEmail);
+    if (status) orders = orders.filter(o => o.status === status);
+
+    const box = document.getElementById('ordersBox');
+    if (orders.length === 0) {
+      box.innerHTML = `
+        <div class="text-center py-5">
+          <i class="fas fa-box-open fa-4x text-muted mb-3"></i>
+          <h4 class="text-muted">No ${status || ''} orders found</h4>
+          <a href="userproduct.html" class="btn btn-primary mt-3">Start Shopping</a>
+        </div>`;
+      return;
+    }
+
+    box.innerHTML = orders.slice().reverse().map(o => `
+      <div class="order-card">
+        <div class="order-header">
+          <span class="order-id">#${String(o.id).slice(-6)}</span>
+          <span class="order-date">${new Date(o.date).toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'})}</span>
+          <span class="status-badge status-${o.status}">${o.status}</span>
+        </div>
+        <div class="order-items">
+          ${o.items.map(i => `<span class="order-item-tag">${i.productName} × ${i.qty}</span>`).join('')}
+        </div>
+        <div class="d-flex justify-content-between align-items-center">
+          <div class="order-total">Total: <strong>₹${o.total.toLocaleString('en-IN')}</strong></div>
+          <div>
+            ${o.status === 'pending' ? `<button onclick="cancelOrder(${o.id})" class="btn btn-sm btn-outline-danger">Cancel Order</button>` : ''}
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  function cancelOrder(orderId) {
+    if (!confirm('Are you sure you want to cancel this order?')) return;
+    const orders = getOrders();
+    const idx = orders.findIndex(o => o.id === orderId);
+    if (idx !== -1 && orders[idx].status === 'pending') {
+      orders[idx].status = 'cancelled';
+      saveOrders(orders);
+      showToast('Order cancelled successfully', 'danger');
+      loadUserOrders();
+    }
+  }
+</script>
+</body>
+</html>

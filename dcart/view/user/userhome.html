@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home – DCART</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="user-nav">
+  <a href="userhome.html" class="brand-name text-decoration-none"><span>D</span>CART</a>
+  <div class="nav-links">
+    <a href="userhome.html" class="active">Home</a>
+    <a href="userproduct.html">Shop</a>
+    <a href="cart.html" class="cart-icon">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-count" id="cartCountNav">0</span>
+    </a>
+    <a href="myorders.html"><i class="fas fa-box me-1"></i>Orders</a>
+    <a href="#" onclick="logoutFromView()" class="btn-nav-primary" style="margin-left:0.5rem;">Logout</a>
+  </div>
+</nav>
+
+<!-- HERO BANNER -->
+<section style="background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);padding:3rem 0;position:relative;overflow:hidden;">
+  <div style="position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(233,69,96,0.1) 0%,transparent 70%);top:-100px;right:-50px;border-radius:50%;"></div>
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <div style="color:rgba(233,69,96,1);background:rgba(233,69,96,0.1);display:inline-block;padding:0.3rem 1rem;border-radius:50px;font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:1rem;">✨ New Arrivals</div>
+        <h1 style="font-family:'Playfair Display',serif;color:white;font-size:2.8rem;line-height:1.2;margin-bottom:1rem;">
+          Welcome, <span id="heroName" style="color:#e94560;">Shopper!</span>
+        </h1>
+        <p style="color:rgba(255,255,255,0.65);font-size:1rem;margin-bottom:2rem;">Discover amazing deals on electronics, fashion, footwear, and more.</p>
+        <a href="userproduct.html" class="btn-hero-primary"><i class="fas fa-shopping-bag me-2"></i>Shop Now</a>
+      </div>
+      <div class="col-lg-6 d-none d-lg-block text-end">
+        <div style="display:flex;gap:1rem;justify-content:flex-end;">
+          <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:1rem;text-align:center;width:150px;margin-top:2rem;">
+            <img src="../../assets/Iphone.jpg" style="width:100%;height:120px;object-fit:cover;border-radius:10px;margin-bottom:0.5rem;" onerror="this.src='../../assets/shopping_box.jpg'">
+            <p style="color:white;font-size:0.82rem;margin:0;font-weight:600;">iPhone 15 Pro</p>
+            <p style="color:#e94560;font-size:0.9rem;font-weight:700;margin:0;">₹89,999</p>
+          </div>
+          <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:1rem;text-align:center;width:150px;">
+            <img src="../../assets/shoe.jpg" style="width:100%;height:120px;object-fit:cover;border-radius:10px;margin-bottom:0.5rem;" onerror="this.src='../../assets/shopping_box.jpg'">
+            <p style="color:white;font-size:0.82rem;margin:0;font-weight:600;">Running Shoes</p>
+            <p style="color:#e94560;font-size:0.9rem;font-weight:700;margin:0;">₹3,499</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES STRIP -->
+<div style="background:white;border-bottom:1px solid #e8ecf0;">
+  <div class="container">
+    <div class="row g-0">
+      <div class="col-6 col-md-3">
+        <div class="feature-item"><div class="feature-icon"><i class="fas fa-truck"></i></div><div><h6>Free Delivery</h6><p>On orders above ₹500</p></div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="feature-item"><div class="feature-icon"><i class="fas fa-shield-alt"></i></div><div><h6>Secure Payments</h6><p>100% safe & secure</p></div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="feature-item"><div class="feature-icon"><i class="fas fa-undo"></i></div><div><h6>Easy Returns</h6><p>7-day hassle free</p></div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="feature-item"><div class="feature-icon"><i class="fas fa-headset"></i></div><div><h6>24/7 Support</h6><p>Always here for you</p></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section style="padding:3rem 0;background:#f8f9fc;">
+  <div class="container">
+    <div class="section-heading">
+      <div class="tag">Browse by</div>
+      <h2>Shop by Category</h2>
+    </div>
+    <div class="row g-3 justify-content-center">
+      <div class="col-6 col-md-2">
+        <a href="userproduct.html?cat=electronics" class="category-card">
+          <div class="category-icon" style="background:rgba(59,130,246,0.1);color:#3b82f6;"><i class="fas fa-mobile-alt"></i></div>
+          <h5>Electronics</h5>
+        </a>
+      </div>
+      <div class="col-6 col-md-2">
+        <a href="userproduct.html?cat=fashion" class="category-card">
+          <div class="category-icon" style="background:rgba(236,72,153,0.1);color:#ec4899;"><i class="fas fa-tshirt"></i></div>
+          <h5>Fashion</h5>
+        </a>
+      </div>
+      <div class="col-6 col-md-2">
+        <a href="userproduct.html?cat=footwear" class="category-card">
+          <div class="category-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><i class="fas fa-shoe-prints"></i></div>
+          <h5>Footwear</h5>
+        </a>
+      </div>
+      <div class="col-6 col-md-2">
+        <a href="userproduct.html?cat=kitchen" class="category-card">
+          <div class="category-icon" style="background:rgba(34,197,94,0.1);color:#22c55e;"><i class="fas fa-blender"></i></div>
+          <h5>Kitchen</h5>
+        </a>
+      </div>
+      <div class="col-6 col-md-2">
+        <a href="userproduct.html" class="category-card">
+          <div class="category-icon" style="background:rgba(233,69,96,0.1);color:#e94560;"><i class="fas fa-th-large"></i></div>
+          <h5>All Products</h5>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section style="padding:3rem 0;background:white;">
+  <div class="container">
+    <div class="section-heading" style="margin-bottom:2rem;">
+      <div class="tag">Hand-picked</div>
+      <h2>Featured Products</h2>
+      <p>The best of our collection, curated for you</p>
+    </div>
+    <div class="row" id="homeProductBox">
+      <!-- Loaded by JS -->
+    </div>
+    <div class="text-center mt-4">
+      <a href="userproduct.html" class="btn-hero-secondary" style="display:inline-flex;"><i class="fas fa-arrow-right me-2"></i>View All Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="dcart-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand brand-name"><span>D</span>CART</div>
+        <p class="footer-desc">Premium online shopping for the modern consumer.</p>
+      </div>
+      <div class="col-lg-2">
+        <h6 class="footer-title">Shop</h6>
+        <ul class="footer-links">
+          <li><a href="userproduct.html">All Products</a></li>
+          <li><a href="cart.html">My Cart</a></li>
+          <li><a href="myorders.html">My Orders</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <h6 class="footer-title">Categories</h6>
+        <ul class="footer-links">
+          <li><a href="userproduct.html?cat=electronics">Electronics</a></li>
+          <li><a href="userproduct.html?cat=fashion">Fashion</a></li>
+          <li><a href="userproduct.html?cat=footwear">Footwear</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <h6 class="footer-title">Contact</h6>
+        <ul class="footer-links">
+          <li><a href="mailto:support@dcart.com"><i class="fas fa-envelope me-2"></i>support@dcart.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 DCART. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="../../js/app.js"></script>
+<script>
+  requireUser();
+  loadUserHome();
+  const user = getCurrentUser();
+  if (user) document.getElementById('heroName').textContent = user.name + '!';
+  // Handle category URL param
+  const urlParams = new URLSearchParams(window.location.search);
+  updateCartCount();
+  // Update all cart count elements
+  document.querySelectorAll('#cartCountNav').forEach(el => {
+    const u = getCurrentUser();
+    if (u) {
+      const cnt = (u.cart || []).reduce((s, i) => s + (i.qty || 1), 0);
+      el.textContent = cnt;
+      el.style.display = cnt > 0 ? 'flex' : 'none';
+    }
+  });
+</script>
+</body>
+</html>

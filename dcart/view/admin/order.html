@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders – DCART Admin</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="admin-sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-name"><span>D</span>CART</div>
+      <span class="admin-tag">Admin Panel</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Main</div>
+      <a href="admin.html" class="sidebar-link"><i class="fas fa-home"></i> Dashboard</a>
+      <a href="showproduct.html" class="sidebar-link"><i class="fas fa-box"></i> Products</a>
+      <a href="addproduct.html" class="sidebar-link"><i class="fas fa-plus-circle"></i> Add Product</a>
+      <div class="nav-section-title" style="margin-top:1rem;">Customers</div>
+      <a href="userlist.html" class="sidebar-link"><i class="fas fa-users"></i> Customers</a>
+      <a href="order.html" class="sidebar-link active"><i class="fas fa-shopping-bag"></i> Orders</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebarAvatar">A</div>
+        <div class="sidebar-user-info">
+          <h6 id="adminName">Admin</h6>
+          <p>Administrator</p>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="logoutFromView()"><i class="fas fa-sign-out-alt me-2"></i>Logout</button>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+  <main class="admin-content">
+    <div class="admin-topbar">
+      <button class="sidebar-toggle" onclick="toggleSidebar()" style="display:flex;"><i class="fas fa-bars"></i></button>
+      <div>
+        <h1 class="page-title">Orders</h1>
+        <p class="page-subtitle">Manage and track all customer orders</p>
+      </div>
+    </div>
+
+    <!-- ORDER STATS -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-3 col-6">
+        <div style="background:white;border-radius:12px;padding:1rem 1.2rem;box-shadow:0 2px 12px rgba(0,0,0,0.06);border-left:4px solid #f59e0b;">
+          <p style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#9ca3af;margin:0;">Pending</p>
+          <h3 id="countPending" style="font-size:1.8rem;font-weight:700;margin:0;">0</h3>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div style="background:white;border-radius:12px;padding:1rem 1.2rem;box-shadow:0 2px 12px rgba(0,0,0,0.06);border-left:4px solid #3b82f6;">
+          <p style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#9ca3af;margin:0;">Processing</p>
+          <h3 id="countProcessing" style="font-size:1.8rem;font-weight:700;margin:0;">0</h3>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div style="background:white;border-radius:12px;padding:1rem 1.2rem;box-shadow:0 2px 12px rgba(0,0,0,0.06);border-left:4px solid #22c55e;">
+          <p style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#9ca3af;margin:0;">Delivered</p>
+          <h3 id="countDelivered" style="font-size:1.8rem;font-weight:700;margin:0;">0</h3>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div style="background:white;border-radius:12px;padding:1rem 1.2rem;box-shadow:0 2px 12px rgba(0,0,0,0.06);border-left:4px solid #ef4444;">
+          <p style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#9ca3af;margin:0;">Cancelled</p>
+          <h3 id="countCancelled" style="font-size:1.8rem;font-weight:700;margin:0;">0</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <h5><i class="fas fa-shopping-bag me-2 text-muted"></i>All Orders</h5>
+        <select id="statusFilter" onchange="filterOrders()" style="border:1.5px solid #e8ecf0;border-radius:8px;padding:0.4rem 0.8rem;font-size:0.85rem;">
+          <option value="">All Status</option>
+          <option value="pending">Pending</option>
+          <option value="processing">Processing</option>
+          <option value="shipped">Shipped</option>
+          <option value="delivered">Delivered</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="dcart-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="orderTable">
+            <tr><td colspan="6" class="text-center text-muted py-4">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="../../js/app.js"></script>
+<script>
+  requireAdmin();
+  loadAdminOrders();
+  // Load order stats
+  const orders = getOrders();
+  document.getElementById('countPending').textContent = orders.filter(o => o.status === 'pending').length;
+  document.getElementById('countProcessing').textContent = orders.filter(o => o.status === 'processing').length;
+  document.getElementById('countDelivered').textContent = orders.filter(o => o.status === 'delivered').length;
+  document.getElementById('countCancelled').textContent = orders.filter(o => o.status === 'cancelled').length;
+  const user = getCurrentUser();
+  if (user) { document.getElementById('adminName').textContent = user.name; document.getElementById('sidebarAvatar').textContent = user.name.charAt(0).toUpperCase(); }
+  function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('overlay').classList.toggle('show'); }
+  function filterOrders() {
+    const filter = document.getElementById('statusFilter').value;
+    const orders = getOrders();
+    const filtered = filter ? orders.filter(o => o.status === filter) : orders;
+    const tbody = document.getElementById('orderTable');
+    if (filtered.length === 0) { tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">No orders found</td></tr>'; return; }
+    tbody.innerHTML = filtered.slice().reverse().map(o => `
+      <tr>
+        <td><span class="badge-id">#${String(o.id).slice(-6)}</span></td>
+        <td>${o.userName}<br><small class="text-muted">${o.userEmail}</small></td>
+        <td>${o.items.map(i => `${i.productName} (x${i.qty})`).join(', ')}</td>
+        <td><strong>₹${o.total.toLocaleString('en-IN')}</strong></td>
+        <td>${new Date(o.date).toLocaleDateString('en-IN')}</td>
+        <td>
+          <select class="form-select form-select-sm status-select" onchange="updateOrderStatus(${o.id}, this.value)">
+            <option value="pending" ${o.status==='pending'?'selected':''}>Pending</option>
+            <option value="processing" ${o.status==='processing'?'selected':''}>Processing</option>
+            <option value="shipped" ${o.status==='shipped'?'selected':''}>Shipped</option>
+            <option value="delivered" ${o.status==='delivered'?'selected':''}>Delivered</option>
+            <option value="cancelled" ${o.status==='cancelled'?'selected':''}>Cancelled</option>
+          </select>
+        </td>
+      </tr>`).join('');
+  }
+</script>
+</body>
+</html>

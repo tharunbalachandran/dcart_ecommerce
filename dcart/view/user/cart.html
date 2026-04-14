@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart – DCART</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="user-nav">
+  <a href="userhome.html" class="brand-name text-decoration-none"><span>D</span>CART</a>
+  <div class="nav-links">
+    <a href="userhome.html">Home</a>
+    <a href="userproduct.html">Shop</a>
+    <a href="cart.html" class="active cart-icon" style="position:relative;">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-count" style="display:none;">0</span>
+    </a>
+    <a href="myorders.html"><i class="fas fa-box me-1"></i>Orders</a>
+    <a href="#" onclick="logoutFromView()" class="btn-nav-primary" style="margin-left:0.5rem;">Logout</a>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div style="background:linear-gradient(135deg,#1a1a2e,#0f3460);padding:2.5rem 0;">
+  <div class="container">
+    <h1 style="color:white;font-family:'Playfair Display',serif;font-size:2.2rem;margin-bottom:0.25rem;">My Cart</h1>
+    <p style="color:rgba(255,255,255,0.6);font-size:0.95rem;">Review and checkout your items</p>
+  </div>
+</div>
+
+<div class="cart-page">
+  <div class="container">
+    <div class="row">
+      <!-- CART ITEMS -->
+      <div class="col-lg-8">
+        <div id="cartBox">
+          <!-- Loaded by JS -->
+        </div>
+      </div>
+
+      <!-- ORDER SUMMARY -->
+      <div class="col-lg-4">
+        <div class="cart-summary" id="cartSummary" style="display:none;">
+          <h5>Order Summary</h5>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="cartSubtotal">₹0</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span id="cartShipping">₹49</span>
+          </div>
+          <div class="summary-row">
+            <span style="color:#6b7280;font-size:0.78rem;"><i class="fas fa-info-circle me-1"></i>Free shipping on orders above ₹500</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total</span>
+            <span id="cartTotal">₹0</span>
+          </div>
+          <button class="btn-checkout" onclick="placeOrder()">
+            <i class="fas fa-lock me-2"></i>Secure Checkout
+          </button>
+          <a href="userproduct.html" style="display:block;text-align:center;margin-top:1rem;color:#6b7280;font-size:0.85rem;text-decoration:none;">
+            <i class="fas fa-arrow-left me-1"></i>Continue Shopping
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="dcart-footer">
+  <div class="container">
+    <div class="footer-bottom"><p>© 2025 DCART. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="../../js/app.js"></script>
+<script>
+  requireUser();
+  loadCart();
+  updateCartCount();
+</script>
+</body>
+</html>
